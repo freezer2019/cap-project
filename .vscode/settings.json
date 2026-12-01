@@ -1,0 +1,4 @@
+{
+    "chat.permissions.default": "autoApprove",
+    "python.terminal.useEnvFile": true
+}

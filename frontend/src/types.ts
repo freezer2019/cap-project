@@ -1,0 +1,13 @@
+export type User = {id:number;username:string;first_name:string;last_name:string;email:string}
+export type Bucket = {id:number;plan:number;name:string;position:number}
+export type Label = {id:number;plan:number;name:string;color:string}
+export type Checklist = {id:number;task:number;text:string;checked:boolean;position:number}
+export type Comment = {id:number;task:number;author:number;author_detail:User;body:string;created_at:string}
+export type Attachment = {id:number;task:number;name:string;url:string;file:string;created_at:string}
+export type TaskSupport = {id:number;user:number;user_detail:User;detail:string};
+export type Task = {id:number;plan:number|null;plan_name:string;private_owner:number|null;bucket:number|null;title:string;notes:string;status:'todo'|'doing'|'done';chart_status:'todo'|'doing'|'done'|'late';priority:'urgent'|'important'|'medium'|'low';assignees:number[];assignee_details:User[];supports:TaskSupport[];labels:number[];label_details:Label[];start_date:string|null;due_date:string|null;completed_at:string|null;position:number;checklist:Checklist[];comments:Comment[];attachments:Attachment[]}
+export type Plan = {id:number;name:string;owner:number;owner_detail:User;members:number[];member_details:User[];buckets:Bucket[];labels:Label[];pinned:boolean;created_at:string}
+export type StatsRow = {id?:number|string;key?:string;name?:string;todo:number;doing:number;late:number;done:number}
+export type Stats = {total:number;completed:number;late:number;completion_rate:number;status:Record<string,number>;buckets:StatsRow[];priorities:StatsRow[];members:StatsRow[];task_ids:number[]}
+export type Dependency = {id:number;predecessor:number;successor:number}
+export type Filters = {search:string;assignee:string;bucket:string;priority:string;status:string;label:string;due_before:string;due_after:string}
